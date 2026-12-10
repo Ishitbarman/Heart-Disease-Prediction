@@ -7,6 +7,16 @@ model = joblib.load('Logistic_Regression_heart.pkl')
 scaler = joblib.load('scaler.pkl')
 expected_columns = joblib.load('columns.pkl')
 
+# The model was trained on the dataset's short codes, so map the
+# readable labels shown in the UI back to those codes.
+RESTING_ECG_CODES = {
+    "Normal": "Normal",
+    "ST-T wave abnormality": "ST",
+    "Left ventricular hypertrophy": "LVH",
+}
+EXERCISE_ANGINA_CODES = {"No": "N", "Yes": "Y"}
+ST_SLOPE_CODES = {"Upsloping": "Up", "Flat": "Flat", "Downsloping": "Down"}
+
 st.title("Heart Disease Prediction App")
 st.markdown("Provide the following details")
 
@@ -34,9 +44,9 @@ if st.button("Predict"):
         'Oldpeak': oldpeak,
         'Sex_' + sex: 1,
         'ChestPainType_' + chest_pain: 1,
-        'RestingECG_' + resting_ecg: 1,
-        'ExerciseAngina_' + exercise_angina: 1,
-        'ST_Slope_' + st_slope: 1
+        'RestingECG_' + RESTING_ECG_CODES[resting_ecg]: 1,
+        'ExerciseAngina_' + EXERCISE_ANGINA_CODES[exercise_angina]: 1,
+        'ST_Slope_' + ST_SLOPE_CODES[st_slope]: 1
     }
 
     # Create input dataframe
