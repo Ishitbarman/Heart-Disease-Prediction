@@ -28,14 +28,15 @@ A Streamlit web app that estimates whether a patient is at **high or low risk of
 
 ## Model
 
-Trained on a heart disease dataset of **918 patients**. Five classifiers were compared on a held-out test set, and Logistic Regression was chosen:
+Trained on a heart disease dataset of **918 patients** (missing cholesterol and blood pressure values of 0 are replaced with the column mean). Numeric features are standardised with a scaler fitted on the training split only. Five classifiers were compared on a held-out 20% test set, and Logistic Regression was chosen:
 
 | Model | Accuracy | F1 Score |
 |---|---|---|
-| **Logistic Regression** | **86.96%** | **88.57%** |
-| K-Nearest Neighbours | 86.41% | 88.15% |
-| Naive Bayes | 85.33% | 86.83% |
-| Decision Tree, SVM (RBF) | also evaluated | |
+| **Logistic Regression** | **86.41%** | **87.92%** |
+| SVM (RBF kernel) | 85.87% | 87.62% |
+| K-Nearest Neighbours | 85.33% | 87.08% |
+| Naive Bayes | 84.78% | 86.14% |
+| Decision Tree | 80.43% | 82.35% |
 
 ## Tech Stack
 
